@@ -43,29 +43,35 @@ This is a harmonized collection of derived artifacts. It does not assert that th
 
 ## Release Statistics
 
-These counts were calculated directly from the four processed CSVs used to build this release. They describe the available derived data and can differ from counts reported for the original corpora.
+The definitive number of frames, samples, classes, and signers in **this release**
+is recorded under `summary` and `totals` in `manifest.json`, generated from
+the CSVs actually used to build the publication. This avoids reproducing
+statistics from an older extraction or a different train/validation/test split.
 
-| Source       | Sign language           |      Frames |        Samples | Sequences |                      Classes |              Signer IDs | Evaluation metadata     |
-| ------------ | ----------------------- | ----------: | -------------: | --------: | ---------------------------: | ----------------------: | ----------------------- |
-| INCLUDE-50   | Indian Sign Language    |      61,613 |            929 |       929 |                           50 |             unavailable | fixed split             |
-| KSL          | Korean Sign Language    |     108,373 |          1,229 |     1,229 |                           67 |                      20 | signer ID               |
-| MINDS-Libras | Brazilian Sign Language |     109,392 |            800 |       800 |                           20 |                       8 | signer ID               |
-| LIBRAS-UFOP  | Brazilian Sign Language |     115,656 | 3,040 segments |       280 |                           56 |                       5 | signer and sequence IDs |
-| **Total**    | —                       | **395,034** |      **5,998** | **3,238** | **193 source-local classes** | **33 source-local IDs** | —                       |
+The publication script checks the same experimental coverage described in the
+dissertation before exporting a complete release:
 
-Classes and signer IDs are source-local. Semantically similar labels are not merged, translated, or treated as identical across datasets.
+| Dataset | Expected samples | Expected signer IDs / evaluation split |
+| --- | ---: | --- |
+| INCLUDE-50 | 958 | train 689; validation 77; test 192 |
+| KSL | 1,229 | 20 signer IDs |
+| MINDS-Libras | 1,158 | 12 signer IDs |
+| LIBRAS-UFOP | 3,040 segments | 5 signer IDs |
+
+These are experimental coverage targets, **not** a substitute for inspecting
+`manifest.json` and `samples.csv` in the published artifact. Raw source video
+counts, frame counts, and availability depend on the actual extraction.
 
 ### INCLUDE-50 split
 
-Only INCLUDE-50 supplies a release split. It is preserved without modification, with all frames from a sequence kept together.
+Only INCLUDE-50 includes explicit `train`, `val`, and `test` split labels in
+this bundle. They are copied from the verified input CSV, not generated
+randomly. Consult `manifest.json` and group `samples.csv` with `frames.csv` to
+verify the published counts. Never split frames of a video between partitions.
 
-| Split              | Frames | Samples |
-| ------------------ | -----: | ------: |
-| train              | 43,082 |     649 |
-| validation (`val`) |  9,164 |     140 |
-| test               |  9,367 |     140 |
-
-KSL, MINDS-Libras, and LIBRAS-UFOP rows have an empty `split` field. Construct their evaluation partitions from signer and sequence groups; do not randomly split frames.
+KSL, MINDS-Libras, and LIBRAS-UFOP have an empty `split` field: construct their
+evaluation partitions using signer and sequence groups rather than splitting
+frames randomly.
 
 ## Dataset Structure
 
@@ -115,12 +121,22 @@ Every landmark has `_x`, `_y`, and `_z` coordinates. Empty fields represent miss
 | Column                        | Description                                  |
 | ----------------------------- | -------------------------------------------- |
 | `class_id`                    | Global key in the form `dataset::source_id`. |
-| `source_class_id`             | Original `sign_id`, or `category` for MINDS. |
-| `label`                       | Original textual label when available.       |
+| `source_class_id`             | Class identifier in the extracted source; INCLUDE-50 IDs 0–49 are assigned by the extraction notebook. |
+| `label`                       | Official benchmark name for INCLUDE-50; original sign text for KSL; name parsed from the source video filename for MINDS. Empty for UFOP without a verified mapping. |
 | `category_name`               | Original INCLUDE-50 thematic category.       |
 | `source_category_id`          | Original UFOP category code.                 |
-| `source_class_key`            | Original INCLUDE-50/UFOP sign key.           |
+| `source_class_key`            | INCLUDE-50 category/raw-name key generated in extraction; UFOP source sign key. |
 | `source_class_id_in_category` | Original UFOP within-category sign ID.       |
+
+
+### Class label provenance
+
+- INCLUDE-50 `label` uses `official_sign`, not the possibly different raw-folder `sign`. For example, the benchmark uses **Shop**, **Large**, and **Small** where source folders use **Store or Shop**, **big large**, and **small little**. The original folder-derived key remains in `source_class_key`.
+- MINDS-Libras names are parsed from source video filenames and checked against their class ID and signer ID.
+- KSL keeps source-provided sign names (including original spellings); no automatic spelling corrections or translations are applied.
+- LIBRAS-UFOP `label` remains empty until a validated ID-to-label inventory is available.
+
+These class names are source-local: matching words across sign languages do not imply equivalent signs.
 
 ### `samples.csv`
 
@@ -151,7 +167,7 @@ The publication pipeline harmonizes schemas without rounding, interpolation, nor
 
 The ambiguous source field `missing_hand` is excluded. Derive `missing_hand_0 OR missing_hand_1` or `missing_hand_0 AND missing_hand_1` explicitly, depending on the required meaning.
 
-Rebuild the release with `notebooks/merge_mediapipe_datasets.ipynb`. The generated `manifest.json` is authoritative for the exact inputs, counts, and completion status of a build.
+Rebuild the release with `notebooks/merge_mediapipe_datasets.ipynb`. The generated `manifest.json` records counts, source-file digests when enabled, and processing notebook digest. `SHA256SUMS` protects the output artifact files. Metadata-only class-label repairs update their affected checksums without recomputing `frames.csv`.
 
 ## Loading the Dataset
 

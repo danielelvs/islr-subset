@@ -2,9 +2,9 @@
 
 Official experiment repository for:
 
-> **[Proper Body Landmark Subset Enables More Accurate and 5X Faster Recognition of Isolated Signs in LIBRAS](https://arxiv.org/abs/2510.24887)**  
+> **[Proper Body Landmark Subset Enables More Accurate and 5X Faster Recognition of Isolated Signs in LIBRAS](https://arxiv.org/abs/2510.24887)**
 > Daniele L. V. dos Santos, Thiago B. Pereira, Carlos Eduardo G. R. Alves,
-> Richard J. M. G. Tello, Francisco de A. Boldt, and Thiago M. Paixão  
+> Richard J. M. G. Tello, Francisco de A. Boldt, and Thiago M. Paixão
 > arXiv:2510.24887, 2025.
 
 The paper investigates lightweight body landmark extraction for isolated sign
@@ -14,8 +14,8 @@ and spline-based missing-landmark imputation to recover recognition quality
 while reducing processing time by more than 5×.
 
 The work builds on the Skeleton-DML representation introduced by Alves, Boldt,
-and Paixão in *Enhancing Brazilian Sign Language Recognition through Skeleton
-Image Representation*. The current codebase uses MediaPipe, adds multiple
+and Paixão in _Enhancing Brazilian Sign Language Recognition through Skeleton
+Image Representation_. The current codebase uses MediaPipe, adds multiple
 landmark subsets, supports four datasets, and separates the evaluation protocol
 appropriate to each source.
 
@@ -91,12 +91,12 @@ produced by this repository.
 The experiment runner treats every dataset as a separate benchmark. Classes
 with similar names are not aligned across languages or sources.
 
-| Dataset | Language | Frames in the current CSV | Samples/segments | Classes | Available signer IDs | Protocol |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| [INCLUDE-50](https://huggingface.co/datasets/ai4bharat/INCLUDE) | Indian Sign Language | 61,613 | 929 | 50 | unavailable | official fixed split |
-| [KSL](https://github.com/Yangseung/KSL) | Korean Sign Language | 108,373 | 1,229 | 67 | 20 | nested LOPO; optional Alves grouped split |
-| [MINDS-Libras](https://zenodo.org/records/2667329) | Brazilian Sign Language | 109,392 | 800 | 20 | 8 | nested LOPO |
-| [LIBRAS-UFOP](https://www.sciencedirect.com/science/article/pii/S0957417420309143) | Brazilian Sign Language | 115,656 | 3,040 | 56 | 5 | nested LOPO |
+| Dataset                                                                            | Language                | Frames in the current CSV | Samples/segments | Classes | Available signer IDs | Protocol                                  |
+| ---------------------------------------------------------------------------------- | ----------------------- | ------------------------: | ---------------: | ------: | -------------------: | ----------------------------------------- |
+| [INCLUDE-50](https://huggingface.co/datasets/ai4bharat/INCLUDE)                    | Indian Sign Language    |                    61,613 |              929 |      50 |          unavailable | official fixed split                      |
+| [KSL](https://github.com/Yangseung/KSL)                                            | Korean Sign Language    |                   108,373 |            1,229 |      67 |                   20 | nested LOPO; optional Alves grouped split |
+| [MINDS-Libras](https://zenodo.org/records/2667329)                                 | Brazilian Sign Language |                   109,392 |              800 |      20 |                    8 | nested LOPO                               |
+| [LIBRAS-UFOP](https://www.sciencedirect.com/science/article/pii/S0957417420309143) | Brazilian Sign Language |                   115,656 |            3,040 |      56 |                    5 | nested LOPO                               |
 
 These values were calculated from the processed CSVs in `data/interim`. They
 describe this project snapshot and may differ from the complete source corpora
@@ -272,12 +272,12 @@ groups of four. In each fold, one group is excluded from training and used for
 both validation and testing, leaving 16 training signers:
 
 | Fold | Validation and test signers | Training signers |
-| ---: | --- | --- |
-| 1 | 0, 1, 2, 3 | 4–19 |
-| 2 | 4, 5, 6, 7 | 0–3 and 8–19 |
-| 3 | 8, 9, 10, 11 | 0–7 and 12–19 |
-| 4 | 12, 13, 14, 15 | 0–11 and 16–19 |
-| 5 | 16, 17, 18, 19 | 0–15 |
+| ---: | --------------------------- | ---------------- |
+|    1 | 0, 1, 2, 3                  | 4–19             |
+|    2 | 4, 5, 6, 7                  | 0–3 and 8–19     |
+|    3 | 8, 9, 10, 11                | 0–7 and 12–19    |
+|    4 | 12, 13, 14, 15              | 0–11 and 16–19   |
+|    5 | 16, 17, 18, 19              | 0–15             |
 
 This protocol contains five runs per subset/imputation condition. Validation
 and test are intentionally identical to reproduce the earlier implementation;
@@ -724,18 +724,18 @@ python scripts/batch/summarize_ksl_alves_split.py
 The currently stored five-fold results are summarized below. Values are the
 mean and sample standard deviation across the five grouped folds.
 
-| Subset | Imputation | Accuracy | Macro F1 |
-| --- | --- | ---: | ---: |
-| all | without | 0.3353 ± 0.0330 | 0.3205 ± 0.0339 |
-| all | with | 0.4464 ± 0.0469 | 0.4234 ± 0.0471 |
-| laines | without | 0.5397 ± 0.0664 | 0.5178 ± 0.0530 |
-| laines | with | 0.7036 ± 0.0827 | 0.6924 ± 0.0813 |
-| arcanjo | without | 0.6833 ± 0.0803 | 0.6769 ± 0.0717 |
-| arcanjo | with | **0.7721 ± 0.0602** | **0.7654 ± 0.0607** |
-| 1st | without | 0.5258 ± 0.1020 | 0.5161 ± 0.0969 |
-| 1st | with | 0.6806 ± 0.1001 | 0.6759 ± 0.0964 |
-| 2nd | without | 0.6386 ± 0.0813 | 0.6284 ± 0.0811 |
-| 2nd | with | 0.7479 ± 0.0756 | 0.7442 ± 0.0737 |
+| Subset  | Imputation |            Accuracy |            Macro F1 |
+| ------- | ---------- | ------------------: | ------------------: |
+| all     | without    |     0.3353 ± 0.0330 |     0.3205 ± 0.0339 |
+| all     | with       |     0.4464 ± 0.0469 |     0.4234 ± 0.0471 |
+| laines  | without    |     0.5397 ± 0.0664 |     0.5178 ± 0.0530 |
+| laines  | with       |     0.7036 ± 0.0827 |     0.6924 ± 0.0813 |
+| arcanjo | without    |     0.6833 ± 0.0803 |     0.6769 ± 0.0717 |
+| arcanjo | with       | **0.7721 ± 0.0602** | **0.7654 ± 0.0607** |
+| 1st     | without    |     0.5258 ± 0.1020 |     0.5161 ± 0.0969 |
+| 1st     | with       |     0.6806 ± 0.1001 |     0.6759 ± 0.0964 |
+| 2nd     | without    |     0.6386 ± 0.0813 |     0.6284 ± 0.0811 |
+| 2nd     | with       |     0.7479 ± 0.0756 |     0.7442 ± 0.0737 |
 
 The machine-readable reports are stored under
 `reports/ksl_alves_same_groups/` as per-run, progress, and summary CSV files.
