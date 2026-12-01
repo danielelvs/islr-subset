@@ -2,7 +2,7 @@
 
 Official experiment repository for:
 
-> **[Proper Body Landmark Subset Enables More Accurate and 5X Faster Recognition of Isolated Signs in LIBRAS](https://arxiv.org/abs/2510.24887)**
+> **[Proper Body Landmark Subset Enables More Accurate and 5X Faster Recognition of Isolated Signs in LIBRAS](https://ieeexplore.ieee.org/abstract/document/11744134?casa_token=og6W_3nPPvsAAAAA:tp_DnOlJ073t2UM-ogskOgbcsoNjB8OqV1iDHTclVmjtC7zeUd9SRWFIDxUFOxekdrsz3n8me5fUtQ)**
 > Daniele L. V. dos Santos, Thiago B. Pereira, Carlos Eduardo G. R. Alves,
 > Richard J. M. G. Tello, Francisco de A. Boldt, and Thiago M. Paixão
 > arXiv:2510.24887, 2025.
