@@ -2,10 +2,7 @@
 
 Official experiment repository for:
 
-> **[Proper Body Landmark Subset Enables More Accurate and 5X Faster Recognition of Isolated Signs in LIBRAS](https://ieeexplore.ieee.org/abstract/document/11744134?casa_token=og6W_3nPPvsAAAAA:tp_DnOlJ073t2UM-ogskOgbcsoNjB8OqV1iDHTclVmjtC7zeUd9SRWFIDxUFOxekdrsz3n8me5fUtQ)**
-> Daniele L. V. dos Santos, Thiago B. Pereira, Carlos Eduardo G. R. Alves,
-> Richard J. M. G. Tello, Francisco de A. Boldt, and Thiago M. Paixão
-> arXiv:2510.24887, 2025.
+> D. L. V. Dos Santos, T. B. Pereira, C. E. G. R. Alves, R. J. M. G. Tello, F. De A. Boldt and T. M. Paixão, **[Proper Body Landmark Subset Enables More Accurate and 5X Faster Recognition of Isolated Signs in LIBRAS](https://ieeexplore.ieee.org/abstract/document/11744134?casa_token=og6W_3nPPvsAAAAA:tp_DnOlJ073t2UM-ogskOgbcsoNjB8OqV1iDHTclVmjtC7zeUd9SRWFIDxUFOxekdrsz3n8me5fUtQ)**, 2026 IEEE Sensors Applications Symposium (SAS), Vitoria, Brazil, 2026, pp. 1-6, doi: 10.1109/SAS70013.2026.11744134
 
 The paper investigates lightweight body landmark extraction for isolated sign
 language recognition. Replacing OpenPose directly with MediaPipe improves
@@ -761,13 +758,16 @@ If you use this repository, its MediaPipe landmark subsets, or its experimental
 pipeline, cite the associated paper:
 
 ```bibtex
-@article{dosSantos2025proper,
-  title   = {Proper Body Landmark Subset Enables More Accurate and 5X Faster Recognition of Isolated Signs in LIBRAS},
-  author  = {dos Santos, Daniele L. V. and Pereira, Thiago B. and Alves, Carlos Eduardo G. R. and Tello, Richard J. M. G. and Boldt, Francisco de A. and Paix{\~a}o, Thiago M.},
-  journal = {arXiv preprint arXiv:2510.24887},
-  year    = {2025},
-  doi     = {10.48550/arXiv.2510.24887}
-}
+@INPROCEEDINGS{11744134,
+  author={Dos Santos, Daniele L. V. and Pereira, Thiago B. and Alves, Carlos E. G. R. and Tello, Richard J. M. G. and De A. Boldt, Francisco and Paixão, Thiago M.},
+  booktitle={2026 IEEE Sensors Applications Symposium (SAS)}, 
+  title={Proper Body Landmark Subset Enables More Accurate and 5X Faster Recognition of Isolated Signs in LIBRAS}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={1-6},
+  keywords={Timing;Sign language;Printing;Modeling;Hands;Accuracy;Skeleton;Imputation;Videos;Faces;Sign Language Recognition;Convolutional Neural Networks;Assistive Technologies;Body Landmarks;Skeleton Image Representation},
+  doi={10.1109/SAS70013.2026.11744134}}
 ```
 
 and dataset:
